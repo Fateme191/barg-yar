@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برگ‌یار | دستیار هوشمند گیاهان</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(135deg,#e5f8df,#f4ffed);
+color:#24533a;
+text-align:center;
+}
+.container{
+max-width:480px;
+margin:25px auto;
+padding:22px;
+}
+.card{
+background:white;
+border-radius:25px;
+padding:25px 18px;
+box-shadow:0 8px 25px #24533a18;
+}
+.logo{font-size:65px}
+h1{color:#23834b;margin:8px}
+.subtitle{font-size:14px;line-height:2}
+.upload{
+display:block;
+background:#258b50;
+color:white;
+padding:17px;
+border-radius:15px;
+margin:22px 0;
+font-weight:bold;
+cursor:pointer;
+}
+input{display:none}
+img{
+max-width:100%;
+max-height:270px;
+border-radius:18px;
+margin:12px auto;
+}
+button{
+border:0;
+background:#ffbd45;
+color:#44320b;
+padding:14px 25px;
+border-radius:14px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+#result{
+background:#f0f9ed;
+border-radius:18px;
+padding:16px;
+margin-top:20px;
+line-height:2;
+display:none;
+}
+#status{font-size:13px;color:#67836c}
+.footer{font-size:12px;margin-top:20px;color:#6b9276}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card">
+<div class="logo">🌿</div>
+<h1>برگ‌یار</h1>
+<div class="subtitle">
+دستیار هوشمند گیاهان<br>
+با هم از سلامت گیاهان مراقبت کنیم!
+</div>
+
+<label class="upload" for="photo">
+📷 انتخاب عکس برگ از گالری
+</label>
+<input type="file" id="photo" accept="image/*">
+
+<div id="preview"></div>
+<p id="status">منتظر انتخاب عکس برگ هستیم...</p>
+
+<button id="analyze" style="display:none">
+🔍 بررسی برگ
+</button>
+
+<div id="result">
+<h3>🌱 نتیجه بررسی</h3>
+<div id="answer"></div>
+</div>
+
+<div class="footer">
+پروژه دانش‌آموزی برگ‌یار | فناوری هوش مصنوعی در خدمت طبیعت 💚
+</div>
+</div>
+</div>
+
+<script>
+const photo=document.getElementById("photo");
+const preview=document.getElementById("preview");
+const analyze=document.getElementById("analyze");
+const statusText=document.getElementById("status");
+const result=document.getElementById("result");
+
+let selectedImage=null;
+
+photo.addEventListener("change",()=>{
+const file=photo.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+statusText.textContent="لطفاً یک عکس انتخاب کن.";
+return;
+}
+
+selectedImage=file;
+const url=URL.createObjectURL(file);
+preview.innerHTML="";
+const img=document.createElement("img");
+img.src=url;
+preview.appendChild(img);
+
+statusText.textContent="عکس برگ دریافت شد. آماده بررسی هستیم.";
+analyze.style.display="inline-block";
+result.style.display="none";
+});
+
+analyze.addEventListener("click",()=>{
+if(!selectedImage)return;
+
+result.style.display="block";
+document.getElementById("answer").textContent=
+"عکس با موفقیت دریافت شد؛ اما برای تشخیص واقعی بیماری باید مدل هوش مصنوعی برگ‌یار به این صفحه متصل شود.";
+});
+</script>
+</body>
+</html>
